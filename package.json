@@ -1,0 +1,13 @@
+{
+  "name": "gamelab-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GameLab real-time backend: Cloudflare Worker + SQLite-backed Durable Object (WebSocket Hibernation)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gamelab-live",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+
+  // One Durable Object class ("Room"). SQLite-backed (new_sqlite_classes) so it works on the
+  // Workers FREE plan with no credit card. Every live room / hub in the game is one Room instance.
+  "durable_objects": {
+    "bindings": [{ "name": "ROOM", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+
+  // Public value, safe to keep here. The service role key is NOT here: it is a Cloudflare SECRET
+  // named SUPABASE_SERVICE_ROLE_KEY that you add in the dashboard (see DEPLOY.md).
+  "vars": {
+    "SUPABASE_URL": "https://mwxuumvyjgupdciqgvxy.supabase.co"
+  },
+
+  "observability": { "enabled": true }
+}
