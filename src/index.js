@@ -98,13 +98,6 @@ export default {
       if (url.pathname === '/times' && request.method === 'GET') return await getTimes(url, env);
       if (url.pathname === '/times' && request.method === 'POST') return await postTime(request, env);
       if (url.pathname === '/poke' && request.method === 'POST') return await postPoke(request, env);
-      // TEMPORARY DEBUG ROUTE: delete this block once online rooms work.
-      if (url.pathname === '/debug') {
-        const k = String(env.SUPABASE_SERVICE_ROLE_KEY || '');
-        let status = 'not tested';
-        try { status = (await sbFetch(env, 'sessions?select=token_hash&limit=1')).status; } catch (e) { status = 'error: ' + (e && e.message); }
-        return json({ hasUrl: !!env.SUPABASE_URL, project: String(env.SUPABASE_URL || '').replace(/^https?:\/\//, '').split('.')[0], keyLength: k.length, keyStart: k.slice(0, 7), supabaseStatus: status });
-      }
       return json({ ok: false, error: 'Not found.' }, 404);
     } catch (e) {
       console.error('worker error', e && e.stack || e);
